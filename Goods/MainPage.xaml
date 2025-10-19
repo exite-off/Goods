@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Goods.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="10" Padding="15">
+            <Label Text="Список товарів" FontSize="Large" HorizontalOptions="Center" />
+
+            <Grid x:Name="productsGrid" RowSpacing="5" ColumnSpacing="10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+            </Grid>
+
+            <Frame Padding="10" Margin="0,15,0,0">
+                <VerticalStackLayout>
+                    <Label Text="Детальна інформація" FontSize="Medium" FontAttributes="Bold" />
+                    <Label x:Name="DescriptionLabel" Text="Оберіть товар зі списку, щоб побачити деталі." />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame Padding="10" Margin="0,15,0,0">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Додати новий продукт" FontSize="Medium" FontAttributes="Bold" />
+                    <Entry x:Name="ProductNameEntry" Placeholder="Назва" />
+                    <Entry x:Name="ProductPriceEntry" Placeholder="Ціна" Keyboard="Numeric" />
+                    <Entry x:Name="ProductCountryEntry" Placeholder="Країна походження" />
+                    <Entry x:Name="ProductDescriptionEntry" Placeholder="Опис" />
+                    <Label Text="Термін придатності:" />
+                    <DatePicker x:Name="ProductExpirationPicker" />
+                    <Entry x:Name="ProductAmountEntry" Placeholder="Кількість" Keyboard="Numeric" />
+                    <Entry x:Name="ProductUnitEntry" Placeholder="Одиниця виміру (напр. кг, л, шт)" />
+                    <Button Text="Додати продукт" Clicked="OnAddProductClicked" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame Padding="10" Margin="0,10,0,0">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Додати нову книгу" FontSize="Medium" FontAttributes="Bold" />
+                    <Entry x:Name="BookNameEntry" Placeholder="Назва" />
+                    <Entry x:Name="BookPriceEntry" Placeholder="Ціна" Keyboard="Numeric" />
+                    <Entry x:Name="BookCountryEntry" Placeholder="Країна походження" />
+                    <Label Text="Дата пакування:" />
+                    <DatePicker x:Name="BookPackingDatePicker" />
+                    <Entry x:Name="BookDescriptionEntry" Placeholder="Опис" />
+                    <Entry x:Name="BookPagesEntry" Placeholder="Кількість сторінок" Keyboard="Numeric" />
+                    <Entry x:Name="BookPublisherEntry" Placeholder="Видавництво" />
+                    <Entry x:Name="BookAuthorsEntry" Placeholder="Автори (через кому)" />
+                    <Button Text="Додати книгу" Clicked="OnAddBookClicked" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame Padding="10" Margin="0,10,0,0">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Видалити товар за індексом" FontSize="Medium" FontAttributes="Bold" />
+                    <Entry x:Name="RemoveIndexEntry" Placeholder="Введіть індекс для видалення" Keyboard="Numeric" />
+                    <Button Text="Видалити за індексом" Clicked="OnRemoveByIndexClicked" />
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
